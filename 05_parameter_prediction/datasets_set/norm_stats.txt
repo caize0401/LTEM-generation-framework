@@ -1,0 +1,17 @@
+Magnetic parameter standardization
+============================================================
+K_vector / DMI type: one-hot
+Ms, K, A, DMI, alpha, InnerPotential: min-max over the full merged table
+Shape / Shaperation: kept as original labels (categorical, not regression targets)
+If max==min, normalized value is 0
+------------------------------------------------------------
+Ms: min=34000.0 max=1700000.0
+K: min=-100000.0 max=500000.0
+A: min=5e-12 max=2e-11
+DMI: min=0.0 max=0.005
+alpha: min=1.0 max=1.0
+InnerPotential: min=0.0 max=30.0
+------------------------------------------------------------
+raw rows: 120960 -> magnetic_params_raw.csv
+norm rows: 120960 -> magnetic_params_norm.csv
+one-hot columns: K_vector_(0, 0, 1), K_vector_(0, 1, 0), K_vector_(0, 1, 1), DMI_type_Bulk, DMI_type_Surface

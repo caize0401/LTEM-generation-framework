@@ -1,0 +1,14 @@
+LTEM 模拟图像生成
+
+环境：conda activate ltem-sim
+MuMax3：设置 MUMAX3_EXE，或把 mumax3 加入 PATH
+
+试跑：
+    python generate_ltem.py --numbers 11111111111 11115111111
+
+当前主流程：
+    python run_detailed.py --numbers 11111111111
+    python run_llg.py --numbers 11111111111
+
+生成完整正交表后退出：
+    python generate_ltem.py --make-table ..\01_preprocessing\tables\factor_table_orthogonal.xlsx

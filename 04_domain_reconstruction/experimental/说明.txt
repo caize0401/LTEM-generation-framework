@@ -1,0 +1,15 @@
+实验离焦像到磁畴的转换说明
+
+原始实验数据不包含在本仓库中。请从下面两套公开数据下载后，放到
+LTEM_EXP_ROOT 指向的目录：
+
+- zenodo_10901581_AI_enabled_Lorentz_microscopy
+- zenodo_14503519_phase_retrieval_Lorentz_TEM
+
+然后运行：
+
+    conda activate ltem-sim
+    python run_convert.py
+
+输出写到本目录下对应的样品文件夹。
+加速电压按 200 kV 计算。单张离焦图若缺少像素尺寸和离焦量，重建结果只用于观察方向，不作为标定强度。

@@ -1,0 +1,58 @@
+LLG simulated data split summary
+============================================================
+data_root: .\LTEM generation framework\02_mumax3_evolution_detailed_process_4\ziqang5000\LTEM_llg\datasets\simulated data
+seed: 20261221
+ratios: train=85%, val=5%, test=10%  (split unit = group)
+group rule: 11-digit ID; digit 10 is inner potential (1-7);
+            same group shares digits 1-9 and 11; 7 IDs x 4 types = 28 images
+------------------------------------------------------------
+LLG_shape_1_1
+  images_dir: .\LTEM generation framework\02_mumax3_evolution_detailed_process_4\ziqang5000\LTEM_llg\datasets\simulated data\LLG_shape_1_1\llg\images
+  record: LLG_shape_1_1_split.csv
+  groups: total=3456 train=2937 val=173 test=346
+  ids:    total=24192 train=20559 val=1211 test=2422
+  images: total=96768 train=82236 val=4844 test=9688
+  id_ratio: train=84.9826% val=5.0058% test=10.0116%
+LLG_shape_1_2
+  images_dir: .\LTEM generation framework\02_mumax3_evolution_detailed_process_4\ziqang5000\LTEM_llg\datasets\simulated data\LLG_shape_1_2\llg\images
+  record: LLG_shape_1_2_split.csv
+  groups: total=3456 train=2937 val=173 test=346
+  ids:    total=24192 train=20559 val=1211 test=2422
+  images: total=96768 train=82236 val=4844 test=9688
+  id_ratio: train=84.9826% val=5.0058% test=10.0116%
+LLG_shape_2_1
+  images_dir: .\LTEM generation framework\02_mumax3_evolution_detailed_process_4\ziqang5000\LTEM_llg\datasets\simulated data\LLG_shape_2_1\llg\images
+  record: LLG_shape_2_1_split.csv
+  groups: total=3456 train=2937 val=173 test=346
+  ids:    total=24192 train=20559 val=1211 test=2422
+  images: total=96768 train=82236 val=4844 test=9688
+  id_ratio: train=84.9826% val=5.0058% test=10.0116%
+LLG_shape_2_2
+  images_dir: .\LTEM generation framework\02_mumax3_evolution_detailed_process_4\ziqang5000\LTEM_llg\datasets\simulated data\LLG_shape_2_2\llg\images
+  record: LLG_shape_2_2_split.csv
+  groups: total=3456 train=2937 val=173 test=346
+  ids:    total=24192 train=20559 val=1211 test=2422
+  images: total=96768 train=82236 val=4844 test=9688
+  id_ratio: train=84.9826% val=5.0058% test=10.0116%
+LLG_shape_3_x
+  images_dir: .\LTEM generation framework\02_mumax3_evolution_detailed_process_4\ziqang5000\LTEM_llg\datasets\simulated data\LLG_shape_3_x\llg\images
+  record: LLG_shape_3_x_split.csv
+  groups: total=3456 train=2937 val=173 test=346
+  ids:    total=24192 train=20559 val=1211 test=2422
+  images: total=96768 train=82236 val=4844 test=9688
+  id_ratio: train=84.9826% val=5.0058% test=10.0116%
+------------------------------------------------------------
+ALL
+  record: all_LLG_split.csv
+  ids:    total=120960 train=102795 val=6055 test=12110
+  images: total=483840 train=411180 val=24220 test=48440
+  id_ratio: train=84.9826% val=5.0058% test=10.0116%
+------------------------------------------------------------
+CSV columns:
+  per-dataset: id, group_id, inner_potential_digit, split
+  merged: dataset, images_dir, id, group_id, inner_potential_digit, split
+Image files for one id:
+  {images_dir}/{id}_domain.png
+  {images_dir}/{id}_infocus.png
+  {images_dir}/{id}_overfocus.png
+  {images_dir}/{id}_underfocus.png

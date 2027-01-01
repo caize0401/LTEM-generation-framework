@@ -1,0 +1,15 @@
+// mumax3 smoke test: small Permalloy strip, relax + save magnetization
+// Install: F:\Software\mumax3\mumax3.exe
+OutputFormat = OVF2_TEXT
+
+SetGridsize(64, 16, 1)
+SetCellsize(5e-9, 5e-9, 3e-9)
+
+Msat  = 800e3
+Aex   = 13e-12
+alpha = 1.0
+
+m = uniform(1, 0.1, 0)
+relax()
+save(m)
+print("smoke_test_ok")

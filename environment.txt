@@ -1,0 +1,73 @@
+LTEM generation framework 环境配置
+================================
+
+本仓库分成两套 Python 环境。MuMax3 是独立的 GPU 程序，不通过 pip 安装。
+
+1. 模拟、相位和 PyLorentz 重建
+------------------------------
+建议环境名：ltem-sim
+Python：3.11
+依赖文件：requirements.txt
+
+conda create -n ltem-sim python=3.11
+conda activate ltem-sim
+pip install -r requirements.txt
+pip install git+https://github.com/PyLorentz/PyLorentz.git
+
+主要用途：
+- 01_preprocessing
+- 02_mumax3_evolution
+- 03_mean_inner_potential
+- 04_domain_reconstruction/pylorentz
+- 04_domain_reconstruction/experimental
+
+2. 深度学习训练与评估
+--------------------
+建议环境名：ltem-ml
+Python：3.8 或 3.10
+依赖文件：requirements-ml.txt
+需要可用的 NVIDIA GPU 和对应 CUDA 版 PyTorch。
+
+conda create -n ltem-ml python=3.8
+conda activate ltem-ml
+pip install -r requirements-ml.txt
+
+如果默认 pip 源没有 CUDA 版 torch，请按 PyTorch 官网安装与本机 CUDA 匹配的版本，再安装其余依赖。
+
+主要用途：
+- 04_domain_reconstruction/siprad_multiinput
+- 04_domain_reconstruction/diffprog_multicnn
+- 05_parameter_prediction
+
+3. MuMax3
+---------
+官网：https://mumax.github.io/
+需要 NVIDIA GPU 和 CUDA。
+安装后设置：
+
+Windows:
+  set MUMAX3_EXE=C:\path\to\mumax3.exe
+
+Linux:
+  export MUMAX3_EXE=/path/to/mumax3
+
+也可以把 mumax3 加入 PATH。
+安装检查：
+
+  cd 02_mumax3_evolution/install_test
+  run_smoke_test.bat
+
+4. 数据路径
+----------
+模拟数据根目录：
+  set LTEM_DATA_ROOT=D:\path\to\dataset_root
+
+实验数据根目录：
+  set LTEM_EXP_ROOT=D:\path\to\experimental_datasets
+
+未设置时，代码默认读取本仓库下的 data/ 和 data/experimental/。
+
+5. 本机整理代码时使用过的环境
+----------------------------
+模拟环境：Python 3.11，numpy 2.4.6，scipy 1.17.1，PyLorentz 1.0.1
+训练环境：Python 3.8，torch 2.3.0+cu121，torchvision 0.18.0+cu121
