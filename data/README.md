@@ -1,8 +1,8 @@
-# 数据目录
+# Data directory
 
-本仓库不附带大体量图像。请把已发布数据解压到这里，或设置 `LTEM_DATA_ROOT` / `LTEM_EXP_ROOT`。
+This repository does not include the large image files. Extract the released data here, or set `LTEM_DATA_ROOT` / `LTEM_EXP_ROOT`.
 
-推荐结构：
+Recommended layout:
 
 ```text
 data/
@@ -19,5 +19,5 @@ data/
   test_data/
 ```
 
-每个模拟子集通常包含 `data/`、`images/`、参数表和 metadata。  
-训练脚本通过 CSV 中的相对路径 `simulated data/.../images` 查找图像。
+Each simulated subset typically contains `data/`, `images/`, parameter tables, and metadata.  
+Training scripts locate images through the relative paths `simulated data/.../images` stored in the CSV files.

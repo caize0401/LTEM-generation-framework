@@ -1,11 +1,11 @@
 # SIPRAD-MultiInput
 
-原论文：https://www.nature.com/articles/s41524-024-01285-8
+Original paper: https://www.nature.com/articles/s41524-024-01285-8
 
-本目录保留 SIPRAD 的 DIP / U-Net 生成网络，并改成有监督任务：
+This folder keeps the SIPRAD DIP / U-Net generator and converts the task to supervised reconstruction:
 
-- 输入：in-focus + overfocus + underfocus
-- 输出：domain 彩图
+- Input: in-focus + overfocus + underfocus
+- Output: color domain image
 
 ```bat
 conda activate ltem-ml
@@ -15,4 +15,4 @@ python test.py --name siprad_ltem --epoch best --phase test --num_test 100 --gpu
 python evaluate.py --name siprad_ltem --epoch best --phase test --gpu_ids 0
 ```
 
-默认读取 `../datasets_set/all_LLG_split.csv`。图像目录由 `LTEM_DATA_ROOT` 解析。
+By default the code reads `../datasets_set/all_LLG_split.csv`. Image directories are resolved from `LTEM_DATA_ROOT`.

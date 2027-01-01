@@ -1,25 +1,25 @@
-# 05 磁参数预测
+# 05 Magnetic-parameter prediction
 
-输入为过焦、欠焦和磁畴彩图，共 5 通道。当前任务是分类：
+The input consists of overfocus, underfocus, and color domain images, for a total of 5 channels. The current task is classification:
 
-- `K_vector`：`(0, 0, 1)`、`(0, 1, 0)`、`(0, 1, 1)`
-- `DMI type`：`Bulk`、`Surface`
+- `K_vector`: `(0, 0, 1)`, `(0, 1, 0)`, `(0, 1, 1)`
+- `DMI type`: `Bulk`, `Surface`
 
-论文主结果使用 AlexNet、ResNet50 和 U-Net。仓库同时保留 VGG 和 ViT 作为补充基线。
+The main paper results use AlexNet, ResNet50, and U-Net. VGG and ViT are retained as additional baselines.
 
-## 数据表
+## Data tables
 
 - `datasets_set/magnetic_params_norm.csv`
 - `datasets_set/magnetic_params_raw.csv`
 - `datasets_set/all_LLG_split.csv`
 
-图像路径是相对路径。运行前设置：
+Image paths are relative. Set the data root before running:
 
 ```bat
 set LTEM_DATA_ROOT=D:\path\to\dataset_root
 ```
 
-## 训练
+## Training
 
 ```bat
 conda activate ltem-ml
@@ -36,4 +36,4 @@ cd ..\U-net
 python train.py --name unet_cls --batch_size 16 --n_epochs 75 --n_epochs_decay 25 --lr 0.0002 --image_size 256 --gpu_ids 0
 ```
 
-VGG 和 ViT 的命令相同，只需进入对应文件夹并改 `--name`。
+The VGG and ViT commands are the same. Enter the corresponding folder and change `--name`.

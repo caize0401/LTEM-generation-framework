@@ -1,7 +1,7 @@
-# AlexNet 分类
+# AlexNet classification
 
-输入：过焦 + 欠焦 + 磁畴彩图  
-输出：`K_vector` 和 `DMI type`
+Input: overfocus + underfocus + color domain image  
+Output: `K_vector` and `DMI type`
 
 ```bat
 conda activate ltem-ml

@@ -1,7 +1,7 @@
-﻿# MuMax3 安装检查
+﻿# MuMax3 installation check
 
-1. 从 https://mumax.github.io/ 安装 MuMax3。
-2. 设置 `MUMAX3_EXE`，或把 `mumax3` 加入 PATH。
-3. 运行 `run_smoke_test.bat`。
+1. Install MuMax3 from https://mumax.github.io/.
+2. Set `MUMAX3_EXE`, or add `mumax3` to PATH.
+3. Run `run_smoke_test.bat`.
 
-成功时会生成 `smoke_test.out`。
+A successful run creates `smoke_test.out`.

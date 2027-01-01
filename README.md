@@ -1,23 +1,23 @@
 # LTEM generation framework
 
-这是多模态洛伦兹透射电镜（LTEM）数据集的生成与验证代码。流程从磁参数和样品几何出发，经 MuMax3 微磁演化、电子相位和多离焦成像，再用于磁畴重建和磁参数预测。
+This repository contains the generation and validation code for a multimodal Lorentz transmission electron microscopy (LTEM) dataset. The workflow starts from magnetic parameters and sample geometry, proceeds through MuMax3 micromagnetic evolution, electron phase calculation, and multi-defocus imaging, and then supports domain reconstruction and magnetic-parameter prediction.
 
-完整模拟数据集包含 17,472 组微磁结果和 489,216 张图像。本仓库只放代码、参数表、几何掩膜和训练划分索引，不包含大体量图像和权重。
+The full simulated dataset contains 17,472 micromagnetic cases and 489,216 images. This repository includes only the code, parameter tables, geometry masks, and train/validation/test split indices. Large image files and model weights are not included.
 
-## 目录
+## Directory layout
 
-| 文件夹 | 内容 |
-|--------|------|
-| `01_preprocessing` | 参数编码、正交表、几何掩膜、训练/验证/测试划分 |
-| `02_mumax3_evolution` | MuMax3 弛豫与 LLG 全流程，以及不规则样品模拟 |
-| `03_mean_inner_potential` | 在已有 0 V 磁矩上生成 5–30 V 平均内电势图像 |
-| `04_domain_reconstruction` | PyLorentz、SIPRAD-MultiInput、DiffProg-MultiCNN，以及实验数据重建 |
-| `05_parameter_prediction` | AlexNet、ResNet50、U-Net，以及 VGG、ViT 分类基线 |
+| Folder | Contents |
+|--------|----------|
+| `01_preprocessing` | Parameter encoding, orthogonal tables, geometry masks, and train/validation/test splits |
+| `02_mumax3_evolution` | MuMax3 relaxation and LLG workflows, plus irregular-sample simulations |
+| `03_mean_inner_potential` | Generation of 5–30 V mean-inner-potential images from existing 0 V magnetizations |
+| `04_domain_reconstruction` | PyLorentz, SIPRAD-MultiInput, DiffProg-MultiCNN, and experimental-data reconstruction |
+| `05_parameter_prediction` | AlexNet, ResNet50, and U-Net classifiers, plus VGG and ViT baselines |
 
-## 环境
+## Environment
 
-模拟与重建使用 `environment.txt` 和 `requirements.txt`。  
-深度学习训练使用 `requirements-ml.txt`。
+Simulation and reconstruction use `environment.txt` and `requirements.txt`.  
+Deep-learning training uses `requirements-ml.txt`.
 
 ```bat
 conda create -n ltem-sim python=3.11
@@ -30,42 +30,42 @@ conda activate ltem-ml
 pip install -r requirements-ml.txt
 ```
 
-MuMax3 需要单独安装，并满足 CUDA 可用。可通过下面任一方式指定：
+MuMax3 must be installed separately and requires a working CUDA setup. Specify the executable in either of the following ways:
 
 ```bat
 set MUMAX3_EXE=C:\path\to\mumax3.exe
 ```
 
-或把 `mumax3` 加入 PATH。
+or add `mumax3` to PATH.
 
-数据根目录默认是本仓库下的 `data/`。如果数据放在别处：
+The default data root is `data/` in this repository. If the data are stored elsewhere:
 
 ```bat
 set LTEM_DATA_ROOT=D:\path\to\dataset_root
 set LTEM_EXP_ROOT=D:\path\to\experimental_datasets
 ```
 
-`LTEM_DATA_ROOT` 下应包含 `simulated data/LLG_shape_*`。  
-`LTEM_EXP_ROOT` 下应包含两套 Zenodo 实验数据文件夹。
+`LTEM_DATA_ROOT` should contain `simulated data/LLG_shape_*`.  
+`LTEM_EXP_ROOT` should contain the two Zenodo experimental-data folders.
 
-## 推荐运行顺序
+## Recommended workflow
 
-1. 阅读 `01_preprocessing`，确认参数表和几何。
-2. 用 `02_mumax3_evolution` 生成 0 V 微磁结果和基础图像。
-3. 用 `03_mean_inner_potential` 补齐其他平均内电势图像。
-4. 用 `04_domain_reconstruction` 做磁畴重建验证。
-5. 用 `05_parameter_prediction` 做磁参数分类验证。
+1. Read `01_preprocessing` and confirm the parameter tables and geometry.
+2. Use `02_mumax3_evolution` to generate 0 V micromagnetic results and base images.
+3. Use `03_mean_inner_potential` to generate the remaining mean-inner-potential images.
+4. Use `04_domain_reconstruction` for domain-reconstruction validation.
+5. Use `05_parameter_prediction` for magnetic-parameter classification.
 
-各步骤的具体命令见对应文件夹中的 README。
+See the README in each folder for the corresponding commands.
 
-## 数据与代码的关系
+## Relationship between data and code
 
-- 模拟图像、OVF 和参数表的发布版本在 ScienceDB。
-- 实验重建使用两套公开数据：
+- The released simulated images, OVF files, and parameter tables are hosted on ScienceDB.
+- Experimental reconstruction uses two public datasets:
   - Zenodo 10.5281/zenodo.10901581
   - Zenodo 10.5281/zenodo.14503519
-- PyLorentz 是外部依赖，请按官方仓库安装，不要把其源码再复制进本仓库。
+- PyLorentz is an external dependency. Install it from the official repository; do not copy its source into this repository.
 
-## 引用
+## Citation
 
-如果使用本代码或由其生成的数据，请同时引用本数据集论文，以及 MuMax3 和 PyLorentz。
+If you use this code or the data generated from it, please cite the dataset paper together with MuMax3 and PyLorentz.

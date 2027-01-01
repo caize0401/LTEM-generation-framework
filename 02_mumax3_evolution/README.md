@@ -1,20 +1,20 @@
-# 02 MuMax3 微磁演化
+# 02 MuMax3 micromagnetic evolution
 
-这一部分调用 MuMax3，完成从参数表到磁矩、相位和 0 V 图像的全流程。
+This stage calls MuMax3 and runs the full workflow from parameter tables to magnetization, phase, and 0 V images.
 
-## 脚本
+## Scripts
 
-| 文件 | 作用 |
+| File | Role |
 |------|------|
-| `generate_ltem.py` | 早期完整生成脚本，也可用来生成正交表 |
-| `run_detailed.py` | 当前主流程，默认 `relax()` |
-| `run_llg.py` | 同一套参数，改为 LLG 时间积分 1.2 ns |
-| `run_irregular.py` | 不规则掩膜样品 |
-| `install_test/` | MuMax3 安装冒烟测试 |
+| `generate_ltem.py` | Early end-to-end generation script; can also create the orthogonal table |
+| `run_detailed.py` | Current main workflow; uses `relax()` by default |
+| `run_llg.py` | Same parameters, with LLG time integration for 1.2 ns |
+| `run_irregular.py` | Irregular-mask samples |
+| `install_test/` | MuMax3 installation smoke test |
 
-网格为 256×256×1，格子 2 nm。相位厚度 10 nm。成像条件为 200 kV、离焦 ±100 μm。
+The mesh is 256×256×1 with a 2 nm cell size. The phase thickness is 10 nm. Imaging is performed at 200 kV with ±100 μm defocus.
 
-## 运行
+## Run
 
 ```bat
 conda activate ltem-sim
@@ -25,16 +25,16 @@ python run_llg.py --numbers 11111111111
 python run_irregular.py
 ```
 
-`run_detailed.py` 和 `run_llg.py` 默认读取 `01_preprocessing/tables/factor_table_test_data.xlsx`。  
-正式批量计算时请换成对应形状的完整参数表：
+`run_detailed.py` and `run_llg.py` read `01_preprocessing/tables/factor_table_test_data.xlsx` by default.  
+For production batch runs, switch to the full parameter table for the corresponding shape:
 
 ```bat
 python run_detailed.py --table ..\01_preprocessing\tables\factor_table_2.xlsx
 ```
 
-输出默认写到仓库的 `outputs/mumax3_evolution/`。
+Outputs are written to `outputs/mumax3_evolution/` in this repository by default.
 
-## 安装检查
+## Installation check
 
 ```bat
 cd install_test

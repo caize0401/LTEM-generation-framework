@@ -1,15 +1,15 @@
-# 04 磁畴重建
+# 04 Domain reconstruction
 
-统一任务是：由离焦图像恢复磁畴彩图。比较三种方法：
+The common task is to recover a color domain image from defocused images. Three methods are compared:
 
-| 文件夹 | 方法 |
-|--------|------|
-| `pylorentz` | 物理基线，CTF 线性化 + TIE / SITIE |
-| `siprad_multiinput` | 按 SIPRAD 论文改成的三通道有监督重建 |
-| `diffprog_multicnn` | 按 DiffProg / CNN 论文改成的三通道重建 |
-| `experimental` | 两套公开实验数据的磁畴重建 |
+| Folder | Method |
+|--------|--------|
+| `pylorentz` | Physics baseline: CTF linearization + TIE / SITIE |
+| `siprad_multiinput` | Supervised three-channel reconstruction adapted from the SIPRAD paper |
+| `diffprog_multicnn` | Three-channel reconstruction adapted from the DiffProg / CNN paper |
+| `experimental` | Domain reconstruction on two public experimental datasets |
 
-输入为 in-focus、overfocus、underfocus，输出为 domain 彩图。
+The inputs are in-focus, overfocus, and underfocus images. The output is a color domain image.
 
 ## PyLorentz
 
@@ -18,14 +18,14 @@ conda activate ltem-sim
 python pylorentz\evaluate_pylorentz.py --name pylorentz_tie --phase test
 ```
 
-实验数据重建：
+Experimental-data reconstruction:
 
 ```bat
 set LTEM_EXP_ROOT=D:\path\to\experimental_datasets
 python experimental\run_convert.py
 ```
 
-## 深度学习模型
+## Deep-learning models
 
 ```bat
 conda activate ltem-ml
@@ -42,4 +42,4 @@ python train.py --name cnn_ltem --batch_size 4 --n_epochs 100 --lr 0.0002 --imag
 python evaluate.py --name cnn_ltem --epoch best --phase test --gpu_ids 0
 ```
 
-划分文件在 `datasets_set/all_LLG_split.csv`。图像路径是相对路径，运行前请设置 `LTEM_DATA_ROOT`。
+The split file is `datasets_set/all_LLG_split.csv`. Image paths are relative, so set `LTEM_DATA_ROOT` before running.

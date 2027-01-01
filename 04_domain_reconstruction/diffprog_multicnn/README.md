@@ -1,8 +1,8 @@
 # DiffProg-MultiCNN
 
-原论文：https://www.nature.com/articles/s41524-020-00485-2
+Original paper: https://www.nature.com/articles/s41524-020-00485-2
 
-原文用 CNN 从磁畴图像估计材料参数。本目录按其中的深层 CNN 特征提取思路，改成三通道离焦图像到磁畴彩图的重建。
+The original work uses a CNN to estimate material parameters from domain images. This folder follows the deep CNN feature-extraction design and adapts it to reconstruct a color domain image from three-channel defocused images.
 
 ```bat
 conda activate ltem-ml
@@ -12,4 +12,4 @@ python test.py --name cnn_ltem --epoch best --phase test --num_test 100 --gpu_id
 python evaluate.py --name cnn_ltem --epoch best --phase test --gpu_ids 0
 ```
 
-默认读取 `../datasets_set/all_LLG_split.csv`。图像目录由 `LTEM_DATA_ROOT` 解析。
+By default the code reads `../datasets_set/all_LLG_split.csv`. Image directories are resolved from `LTEM_DATA_ROOT`.
